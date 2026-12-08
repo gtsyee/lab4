@@ -31,6 +31,9 @@ HELP = (
     '/settings — настройки'
 )
 ORDER_LABELS = {'api': 'По умолчанию', 'year': 'Сначала новые'}
+BOT_USERNAME = 'movieeeessbot'
+BOT_ID = '9148328138'
+TOKEN_KEY = 'TELEGRAM_BOT_TOKEN'
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -211,12 +214,35 @@ def build_application(token: str, *, catalog: Catalog | None = None,
     return app
 
 
+def load_token(config_path: Path) -> str:
+    token = os.environ.get(TOKEN_KEY, '').strip()
+    if not token:
+        try:
+            lines = config_path.read_text(encoding='utf-8-sig').splitlines()
+        except FileNotFoundError:
+            lines = []
+        except (OSError, UnicodeError):
+            raise ValueError('Не удалось прочитать файл .env.') from None
+        for line in lines:
+            key, _, value = line.partition('=')
+            if key.strip() == TOKEN_KEY:
+                token = value.strip()
+                break
+    if not token:
+        raise ValueError(f'Укажи токен @{BOT_USERNAME} в файле .env.')
+    bot_id, _, secret = token.partition(':')
+    if bot_id != BOT_ID or not secret:
+        raise ValueError(f'Требуется токен бота @{BOT_USERNAME}.')
+    return token
+
+
 def main() -> None:
     logging.basicConfig(level=logging.WARNING,
                         format='%(levelname)s %(message)s')
-    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
-    if not token:
-        raise SystemExit('Задай TELEGRAM_BOT_TOKEN и повтори запуск.')
+    try:
+        token = load_token(Path(__file__).with_name('.env'))
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
     try:
         build_application(token).run_polling(
             allowed_updates=['message', 'callback_query'],
