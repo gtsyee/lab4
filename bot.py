@@ -232,7 +232,7 @@ def load_token(config_path: Path) -> str:
         if key.strip() == TOKEN_KEY and token:
             return token
 
-    raise ValueError(f'Укажи {TOKEN_KEY} в файле .env.')
+    raise ValueError(f'Отсутствует {TOKEN_KEY} в файле .env.')
 
 
 def main() -> None:
@@ -249,7 +249,7 @@ def main() -> None:
         )
     except TelegramError:
         raise SystemExit(
-            'Не удалось подключиться к Telegram. Проверь токен и сеть.'
+            'Не удалось подключиться к Telegram.'
         ) from None
 
 
