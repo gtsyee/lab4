@@ -16,7 +16,7 @@ from telegram.ext import (
 )
 from telegram.request import BaseRequest
 
-from catalog import Catalog, CatalogError, FILM_ID, parse_search
+from catalog import Catalog, CatalogError, parse_search
 from settings import Settings, SettingsStore
 
 
@@ -78,10 +78,13 @@ async def top(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def show_movie(update: Update, context: ContextTypes.DEFAULT_TYPE,
                      film_id: str) -> None:
-    if not FILM_ID.fullmatch(film_id):
-        await update.effective_message.reply_text('Пример: /movie tt0816692.')
+    try:
+        film = await context.bot_data['catalog'].details(film_id)
+    except ValueError:
+        await update.effective_message.reply_text(
+            'Не удалось открыть карточку. Попробуй найти фильм по названию.'
+        )
         return
-    film = await context.bot_data['catalog'].details(film_id)
     if film is None:
         await update.effective_message.reply_text(
             'Карточка фильма не найдена.'

@@ -159,6 +159,8 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
     async def test_search_and_movie_callback(self):
         await self.send('/start')
         self.assertIn('/settings', self.api.calls[-1][1]['text'])
+        await self.press('film:tt1', 'Выбери фильм из списка.')
+        self.assertIn('найти фильм по названию', self.api.calls[-1][1]['text'])
         await self.send('Интерстеллар | 2014')
         keyboard = self.api.calls[-1][1]['reply_markup']['inline_keyboard']
         self.assertEqual(keyboard[0][0]['callback_data'], 'film:tt0816692')

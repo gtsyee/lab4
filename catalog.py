@@ -108,7 +108,7 @@ class Catalog:
 
     async def details(self, film_id: str) -> Film | None:
         if not FILM_ID.fullmatch(film_id):
-            raise ValueError('Пример идентификатора фильма — tt0816692.')
+            raise ValueError('Некорректный IMDb ID.')
         data = await self._get(f'/meta/movie/{film_id}.json')
         if not data or data.get('meta') is None:
             return None
