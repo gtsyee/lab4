@@ -26,7 +26,6 @@ MENU = ReplyKeyboardMarkup(
 HELP = (
     'Отправь название фильма. Для поиска по году напиши Дюна | 2021.\n\n'
     '/search Interstellar — поиск по названию\n'
-    '/movie tt0816692 — карточка по IMDb ID\n'
     '/top — популярные фильмы\n'
     '/settings — настройки'
 )
