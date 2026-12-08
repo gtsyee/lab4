@@ -31,8 +31,6 @@ HELP = (
     '/settings — настройки'
 )
 ORDER_LABELS = {'api': 'По умолчанию', 'year': 'Сначала новые'}
-BOT_USERNAME = 'movieeeessbot'
-BOT_ID = '9148328138'
 TOKEN_KEY = 'TELEGRAM_BOT_TOKEN'
 
 
@@ -216,24 +214,23 @@ def build_application(token: str, *, catalog: Catalog | None = None,
 
 def load_token(config_path: Path) -> str:
     token = os.environ.get(TOKEN_KEY, '').strip()
-    if not token:
-        try:
-            lines = config_path.read_text(encoding='utf-8-sig').splitlines()
-        except FileNotFoundError:
-            lines = []
-        except (OSError, UnicodeError):
-            raise ValueError('Не удалось прочитать файл .env.') from None
-        for line in lines:
-            key, _, value = line.partition('=')
-            if key.strip() == TOKEN_KEY:
-                token = value.strip()
-                break
-    if not token:
-        raise ValueError(f'Укажи токен @{BOT_USERNAME} в файле .env.')
-    bot_id, _, secret = token.partition(':')
-    if bot_id != BOT_ID or not secret:
-        raise ValueError(f'Требуется токен бота @{BOT_USERNAME}.')
-    return token
+    if token:
+        return token
+
+    try:
+        lines = config_path.read_text(encoding='utf-8-sig').splitlines()
+    except FileNotFoundError:
+        lines = []
+    except (OSError, UnicodeError):
+        raise ValueError('Не удалось прочитать файл .env.') from None
+
+    for line in lines:
+        key, _, value = line.partition('=')
+        token = value.strip()
+        if key.strip() == TOKEN_KEY and token:
+            return token
+
+    raise ValueError(f'Укажи {TOKEN_KEY} в файле .env.')
 
 
 def main() -> None:
