@@ -165,7 +165,7 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     logging.warning('Ошибка обработки: %s', type(error).__name__)
     if not isinstance(update, Update) or update.effective_message is None:
         return
-    message = 'Произошла ошибка. Попробуй ещё раз или вызови /help.'
+    message = 'Произошла ошибка. Попробуй повторить запрос.'
     if isinstance(error, CatalogError):
         message = 'Каталог фильмов временно недоступен. Попробуй позже.'
     elif isinstance(error, sqlite3.Error):
