@@ -2,6 +2,8 @@
 
 import logging
 import os
+import sqlite3
+from pathlib import Path
 
 import httpx
 from telegram import (
@@ -15,17 +17,20 @@ from telegram.ext import (
 from telegram.request import BaseRequest
 
 from catalog import Catalog, CatalogError, FILM_ID, parse_search
+from settings import Settings, SettingsStore
 
 
 MENU = ReplyKeyboardMarkup(
-    [['Найти фильм', 'Популярные']], resize_keyboard=True,
+    [['Найти фильм', 'Популярные'], ['Настройки']], resize_keyboard=True,
 )
 HELP = (
     'Отправь название фильма. Для поиска по году напиши Дюна | 2021.\n\n'
     '/search Interstellar — поиск по названию\n'
     '/movie tt0816692 — карточка по IMDb ID\n'
-    '/top — популярные фильмы'
+    '/top — популярные фильмы\n'
+    '/settings — настройки'
 )
+ORDER_LABELS = {'api': 'По умолчанию', 'year': 'Сначала новые'}
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -35,7 +40,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 async def show_films(update: Update, context: ContextTypes.DEFAULT_TYPE,
                      title: str = '', year: int | None = None) -> None:
     catalog = context.bot_data['catalog']
-    films = await catalog.list_films(title, year)
+    settings = context.bot_data['settings'].get(update.effective_user.id)
+    films = await catalog.list_films(
+        title, year, settings.limit, settings.order,
+    )
     if not films:
         await update.effective_message.reply_text(
             'Фильмы не найдены. Проверь название или попробуй без года.'
@@ -108,6 +116,36 @@ async def pick_movie(update: Update,
     await show_movie(update, context, query.data.removeprefix('film:'))
 
 
+def settings_view(settings: Settings) -> tuple[str, InlineKeyboardMarkup]:
+    text = (f'Фильмов в выдаче — {settings.limit}\n'
+            f'Сортировка — {ORDER_LABELS[settings.order]}')
+    limits = [InlineKeyboardButton(str(value), callback_data=f'limit:{value}')
+              for value in (3, 5, 10)]
+    orders = [InlineKeyboardButton(label, callback_data=f'order:{key}')
+              for key, label in ORDER_LABELS.items()]
+    return text, InlineKeyboardMarkup([limits, orders])
+
+
+async def show_settings(update: Update,
+                        context: ContextTypes.DEFAULT_TYPE) -> None:
+    store = context.bot_data['settings']
+    text, keyboard = settings_view(store.get(update.effective_user.id))
+    await update.effective_message.reply_text(text, reply_markup=keyboard)
+
+
+async def change_settings(update: Update,
+                          context: ContextTypes.DEFAULT_TYPE) -> None:
+    query = update.callback_query
+    await query.answer()
+    key, value = query.data.split(':', 1)
+    store = context.bot_data['settings']
+    kwargs = {'limit': int(value)} if key == 'limit' else {'order': value}
+    settings = store.set(update.effective_user.id, **kwargs)
+    text, keyboard = settings_view(settings)
+    if getattr(query.message, 'text', None) != text:
+        await query.edit_message_text(text, reply_markup=keyboard)
+
+
 async def handle_text(update: Update,
                       context: ContextTypes.DEFAULT_TYPE) -> None:
     value = update.effective_message.text.strip()
@@ -115,6 +153,8 @@ async def handle_text(update: Update,
         await update.effective_message.reply_text('Введи название фильма.')
     elif value == 'Популярные':
         await top(update, context)
+    elif value == 'Настройки':
+        await show_settings(update, context)
     else:
         await search(update, context, value)
 
@@ -127,6 +167,8 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     message = 'Произошла ошибка. Попробуй ещё раз или вызови /help.'
     if isinstance(error, CatalogError):
         message = 'Каталог фильмов временно недоступен. Попробуй позже.'
+    elif isinstance(error, sqlite3.Error):
+        message = 'Не удалось обработать настройки. Попробуй позже.'
     try:
         await update.effective_message.reply_text(message)
     except TelegramError:
@@ -134,7 +176,8 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 def build_application(token: str, *, catalog: Catalog | None = None,
-                      request: BaseRequest | None = None) -> Application:
+                      request: BaseRequest | None = None,
+                      db_path: Path | None = None) -> Application:
     builder = Application.builder().token(token)
     if request is not None:
         builder.request(request)
@@ -148,13 +191,21 @@ def build_application(token: str, *, catalog: Catalog | None = None,
         builder.post_shutdown(shutdown)
     app = builder.build()
     app.bot_data['catalog'] = catalog
-    app.add_handler(CommandHandler(['start', 'help'], start))
-    app.add_handler(CommandHandler('search', search_command))
-    app.add_handler(CommandHandler('movie', movie))
-    app.add_handler(CommandHandler('top', top))
+    app.bot_data['settings'] = SettingsStore(
+        db_path or Path(__file__).with_name('settings.sqlite3'),
+    )
+    private = filters.ChatType.PRIVATE
+    app.add_handler(CommandHandler(['start', 'help'], start, filters=private))
+    app.add_handler(CommandHandler('search', search_command, filters=private))
+    app.add_handler(CommandHandler('movie', movie, filters=private))
+    app.add_handler(CommandHandler('top', top, filters=private))
+    app.add_handler(CommandHandler('settings', show_settings, filters=private))
     app.add_handler(CallbackQueryHandler(pick_movie, r'^film:tt[0-9]+$'))
+    app.add_handler(CallbackQueryHandler(
+        change_settings, r'^(limit:(3|5|10)|order:(api|year))$',
+    ))
     app.add_handler(MessageHandler(
-        filters.TEXT & ~filters.COMMAND, handle_text,
+        private & filters.TEXT & ~filters.COMMAND, handle_text,
     ))
     app.add_error_handler(on_error)
     return app

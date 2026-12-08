@@ -1,0 +1,177 @@
+[
+  {
+    "id": "86e544fd-79de-4e04-be62-5be67d8dd92e",
+    "title": "Nausicaä of the Valley of the Wind",
+    "release_date": "1984",
+    "running_time": "117",
+    "rt_score": "89"
+  },
+  {
+    "id": "2baf70d1-42bb-4437-b551-e5fed5a87abe",
+    "title": "Castle in the Sky",
+    "release_date": "1986",
+    "running_time": "124",
+    "rt_score": "96"
+  },
+  {
+    "id": "12cfb892-aac0-4c5b-94af-521852e46d6a",
+    "title": "Grave of the Fireflies",
+    "release_date": "1988",
+    "running_time": "89",
+    "rt_score": "100"
+  },
+  {
+    "id": "58611129-2dbc-4a81-a72f-77ddfc1b1b49",
+    "title": "My Neighbor Totoro",
+    "release_date": "1988",
+    "running_time": "86",
+    "rt_score": "93"
+  },
+  {
+    "id": "ea660b10-85c4-4ae3-8a5f-41cea3648e3e",
+    "title": "Kiki's Delivery Service",
+    "release_date": "1989",
+    "running_time": "102",
+    "rt_score": "98"
+  },
+  {
+    "id": "4e236f34-b981-41c3-8c65-f8c9000b94e7",
+    "title": "Only Yesterday",
+    "release_date": "1991",
+    "running_time": "118",
+    "rt_score": "100"
+  },
+  {
+    "id": "ebbb6b7c-945c-41ee-a792-de0e43191bd8",
+    "title": "Porco Rosso",
+    "release_date": "1992",
+    "running_time": "93",
+    "rt_score": "95"
+  },
+  {
+    "id": "b02ada13-6f80-4020-af22-cd44a879baae",
+    "title": "Ocean Waves",
+    "release_date": "1993",
+    "running_time": "72",
+    "rt_score": "89"
+  },
+  {
+    "id": "1b67aa9a-2e4a-45af-ac98-64d6ad15b16c",
+    "title": "Pom Poko",
+    "release_date": "1994",
+    "running_time": "119",
+    "rt_score": "86"
+  },
+  {
+    "id": "ff24da26-a969-4f0e-ba1e-a122ead6c6e3",
+    "title": "Whisper of the Heart",
+    "release_date": "1995",
+    "running_time": "111",
+    "rt_score": "94"
+  },
+  {
+    "id": "0440483e-ca0e-4120-8c50-4c8cd9b965d6",
+    "title": "Princess Mononoke",
+    "release_date": "1997",
+    "running_time": "134",
+    "rt_score": "93"
+  },
+  {
+    "id": "45204234-adfd-45cb-a505-a8e7a676b114",
+    "title": "My Neighbors the Yamadas",
+    "release_date": "1999",
+    "running_time": "104",
+    "rt_score": "78"
+  },
+  {
+    "id": "dc2e6bd1-8156-4886-adff-b39e6043af0c",
+    "title": "Spirited Away",
+    "release_date": "2001",
+    "running_time": "124",
+    "rt_score": "97"
+  },
+  {
+    "id": "90b72513-afd4-4570-84de-a56c312fdf81",
+    "title": "The Cat Returns",
+    "release_date": "2002",
+    "running_time": "75",
+    "rt_score": "88"
+  },
+  {
+    "id": "cd3d059c-09f4-4ff3-8d63-bc765a5184fa",
+    "title": "Howl's Moving Castle",
+    "release_date": "2004",
+    "running_time": "119",
+    "rt_score": "87"
+  },
+  {
+    "id": "112c1e67-726f-40b1-ac17-6974127bb9b9",
+    "title": "Tales from Earthsea",
+    "release_date": "2006",
+    "running_time": "116",
+    "rt_score": "40"
+  },
+  {
+    "id": "758bf02e-3122-46e0-884e-67cf83df1786",
+    "title": "Ponyo",
+    "release_date": "2008",
+    "running_time": "100",
+    "rt_score": "91"
+  },
+  {
+    "id": "2de9426b-914a-4a06-a3a0-5e6d9d3886f6",
+    "title": "Arrietty",
+    "release_date": "2010",
+    "running_time": "94",
+    "rt_score": "94"
+  },
+  {
+    "id": "45db04e4-304a-4933-9823-33f389e8d74d",
+    "title": "From Up on Poppy Hill",
+    "release_date": "2011",
+    "running_time": "91",
+    "rt_score": "87"
+  },
+  {
+    "id": "67405111-37a5-438f-81cc-4666af60c800",
+    "title": "The Wind Rises",
+    "release_date": "2013",
+    "running_time": "126",
+    "rt_score": "88"
+  },
+  {
+    "id": "578ae244-7750-4d9f-867b-f3cd3d6fecf4",
+    "title": "The Tale of the Princess Kaguya",
+    "release_date": "2013",
+    "running_time": "137",
+    "rt_score": "100"
+  },
+  {
+    "id": "5fdfb320-2a02-49a7-94ff-5ca418cae602",
+    "title": "When Marnie Was There",
+    "release_date": "2014",
+    "running_time": "103",
+    "rt_score": "92"
+  },
+  {
+    "id": "d868e6ec-c44a-405b-8fa6-f7f0f8cfb500",
+    "title": "The Red Turtle",
+    "release_date": "2016",
+    "running_time": "80",
+    "rt_score": "93"
+  },
+  {
+    "id": "790e0028-a31c-4626-a694-86b7a8cada40",
+    "title": "Earwig and the Witch",
+    "release_date": "2021",
+    "running_time": "82",
+    "rt_score": "29"
+  },
+  {
+    "id": "54063b82-c849-47d1-8b37-683012ac7d1f",
+    "title": "The Boy and the Heron",
+    "release_date": "2023",
+    "running_time": "124",
+    "rt_score": "97"
+  }
+]
