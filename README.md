@@ -34,6 +34,6 @@ python -m venv .venv
 В файле analysis/ghibli-analysis.ipynb построены графики и проверено, есть ли связь между длительностью фильмов Ghibli и оценками критиков.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-analysis.txt
+.\.venv\Scripts\python.exe -m pip install -r analysis/requirements-analysis.txt
 .\.venv\Scripts\python.exe -m notebook analysis/ghibli-analysis.ipynb
 ```
