@@ -2,7 +2,7 @@
 
 Сравниваем оценки удовлетворённости работой у профессиональных разработчиков на полной удалёнке и в офисе. В базе SQLite 8 000 анкет, по одной строке на анкету.
 
-Источник данных — Stack Overflow Developer Survey 2024, © Stack Exchange Inc. [Опрос](https://survey.stackoverflow.co/2024/methodology) · [Условия использования базы](https://opendatacommons.org/licenses/odbl/1-0/) · [Условия использования содержимого](https://opendatacommons.org/licenses/dbcl/1-0/)
+Источник данных — Stack Overflow Developer Survey 2024 [Опрос](https://survey.stackoverflow.co/2024/methodology)
 
 ## Результат
 
